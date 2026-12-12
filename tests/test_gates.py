@@ -146,10 +146,32 @@ class TestG7HeadCompat:
         h = primary_button("立即报名")
         assert "v:roundrect" in h          # Outlook Word 引擎回退
         assert "mso-padding-alt" in h      # 表格按钮写法
-        assert 14 * 2 + 16 >= CTA_MIN_HEIGHT
+        # 从 sample.html 实际解析主按钮的 padding+line-height，反推可点击区高度
+        import re
+        m = re.search(r'display:inline-block;padding:(\d+)px (\d+)px;.*?line-height:(\d+)px', SAMPLE)
+        assert m, "primary button inline style not found in sample.html"
+        height = int(m.group(1)) * 2 + int(m.group(3))
+        assert height >= CTA_MIN_HEIGHT, height
+
+    def test_button_height_gate_fails_below_44(self):
+        # 负向：把主按钮垂直 padding 改小后，构建期校验必须报 button height 失败
+        import re
+        doctored = SAMPLE.replace(
+            "display:inline-block;padding:14px 34px;", "display:inline-block;padding:8px 34px;", 1)
+        report = fb.validate(doctored, SAMPLE_TXT)
+        assert any("button height" in e for e in report["errors"]), report["errors"]
 
     def test_vml_and_mso_conditional(self):
         assert "<!--[if mso]>" in SAMPLE and "PixelsPerInch" in SAMPLE
+
+    def test_eml_is_multipart_alternative_plain_first(self):
+        import email as email_mod
+        from email import policy
+        msg = email_mod.message_from_bytes(
+            (ROOT / "samples" / "sample.eml").read_bytes(), policy=policy.default)
+        assert msg.get_content_type() == "multipart/alternative"
+        parts = [p.get_content_type() for p in msg.iter_parts()]
+        assert parts == ["text/plain", "text/html"]  # RFC 2046：plain 在前
 
 
 if __name__ == "__main__":

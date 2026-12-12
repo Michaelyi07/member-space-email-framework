@@ -14,6 +14,7 @@
   "files": {
     "sample_html": "samples/sample.html",
     "sample_txt": "samples/sample.txt",
+    "sample_eml": "samples/sample.eml",
     "variables": "samples/variables.md",
     "components": "framework/components.py",
     "build": "framework/build.py",
@@ -32,8 +33,8 @@
     "divider",
     "footer"
   ],
-  "footer_sha256": "4474837fe10bb1700e78709cb54ff918e1c1dc72164c84526d8c58ff46039c23",
-  "size_bytes": 8437,
+  "footer_sha256": "be722b92c94ddcaabfcc4f491b2fe26fb3329466ace34feb3717f870414ef4f4",
+  "size_bytes": 8329,
   "variables": [
     "cta_url",
     "event_location",

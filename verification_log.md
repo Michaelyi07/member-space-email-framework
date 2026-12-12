@@ -8,9 +8,7 @@
 
 ```
 $ python -m framework.build
-build OK: sample.html 8157 bytes, placeholders=['cta_url', 'event_location', 'event_time',
-'event_title', 'image_alt', 'image_prefix', 'member_name', 'privacy_policy_url',
-'secondary_url', 'summary', 'unsubscribe_url'], button_height=44px, footer_sha256=ed3221794090
+build OK: sample.html 8329 bytes, placeholders=[11 项集合与 variables.md 一致], button_height=44px, footer_sha256=be722b92c94d
 ```
 
 ## 2. 资源检查（AC3，`python tools/check_resources.py`）
@@ -59,8 +57,8 @@ ALL_PASS
 ```
 $ python -m pytest tests/ -v
 tests/test_gates.py::TestG1Render::test_render_320_600_no_horizontal_overflow PASSED
-...（23 项逐行输出）
-============================= 23 passed in 1.30s ==============================
+...（25 项逐行输出）
+============================= 25 passed in 1.73s ==============================
 ```
 负向测试（fail-closed 实证）：
 - test_tracking_pixel_fail_closed：注入 1x1 外域 open.png → FC-1 FAIL；

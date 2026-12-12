@@ -10,13 +10,14 @@
 framework/content.py      内容单一正源：色板（#1F2A44 / #E4572E）、文案（虚构）、变量表、规格
 framework/components.py   组件库（表格布局 + 内联样式 + 深色模式 + VML 兼容）
 framework/build.py        构建脚本：组装 → 内联单文件 HTML + 纯文本 + 变量清单 + manifest
-samples/sample.html       内联后的示例邮件（保留 {{...}} 占位原文，8.2KB << 100KB）
+samples/sample.html       内联后的示例邮件（保留 {{...}} 占位原文，8.3KB << 100KB）
+samples/sample.eml        multipart/alternative 实物（text/plain 在前，RFC 2046）
 samples/sample.txt        纯文本孪生（与 HTML 语义等价，同一内容正源生成）
 samples/variables.md      变量清单（枚举全部占位变量，不多不少）
 tools/check_resources.py  资源检查（FC-1 追踪像素 / FC-2 白名单外 URL / FC-3 尺寸，fail closed）
 tools/render_matrix.py    截图矩阵与 320/600 渲染断言（Edge headless + CDP 媒体特性模拟）
 tools/verify_gates.py     机械闸 G1–G7（对应 5 条 AC + 组件覆盖 + 头部兼容）
-tests/test_gates.py       23 项 pytest（含追踪像素/境外 URL/未填充变量 fail-closed 负向测试）
+tests/test_gates.py       25 项 pytest（含追踪像素/境外 URL/未填充变量 fail-closed 负向测试）
 evidence/                 闸门日志、pytest 原始输出、6 张客户端截图、渲染环境记录
 manifest.json             交付清单（含页脚 sha256、规格数值）
 ```
@@ -79,4 +80,4 @@ multipart/alternative 封装（text/plain 在前，RFC 2046）。
 ## 边界声明
 
 全部文案虚构；无真实个人/企业信息；无客户名；不含追踪像素；不引用境外 CDN；
-构建/测试零网络调用（check_resources 为本地静态断言）；单封 HTML 8.2KB < 100KB。
+构建/测试零网络调用（check_resources 为本地静态断言）；单封 HTML 8.3KB < 100KB。

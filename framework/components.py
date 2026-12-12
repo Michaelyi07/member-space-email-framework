@@ -141,12 +141,12 @@ def footer() -> str:
     """页脚三件套：退订链接、隐私政策链接、发送原因说明（订单原文逐字）；无电话与邮箱。"""
     return (
         f'<tr><td class="footer bg-light" style="padding:26px 40px 30px;background:{P["bg"]};">'
-        f'<p style="margin:0 0 8px;font-family:{FONT_STACK};font-size:12px;line-height:20px;'
-        f'color:{P["cream_dark"]};">{SEND_REASON}</p>'
+        f'<p class="muted" style="margin:0 0 8px;font-family:{FONT_STACK};font-size:12px;line-height:20px;'
+        f'color:{P["ink"]};opacity:0.78;">{SEND_REASON}</p>'
         f'<p style="margin:0;font-family:{FONT_STACK};font-size:12px;line-height:20px;">'
-        f'<a href="{{{{unsubscribe_url}}}}" style="color:{P["accent"]};text-decoration:underline;">退订</a>'
-        f'<span style="color:{P["cream_dark"]};"> · </span>'
-        f'<a href="{{{{privacy_policy_url}}}}" style="color:{P["accent"]};text-decoration:underline;">隐私政策</a>'
+        f'<a class="accent-text" href="{{{{unsubscribe_url}}}}" style="color:{P["navy"]};text-decoration:underline;">退订</a>'
+        f'<span style="color:{P["ink"]};opacity:0.6;"> · </span>'
+        f'<a class="accent-text" href="{{{{privacy_policy_url}}}}" style="color:{P["navy"]};text-decoration:underline;">隐私政策</a>'
         '</p></td></tr>'
     )
 
@@ -163,8 +163,6 @@ def style_block() -> str:
       a {{ text-decoration:none; }}
       @media only screen and (max-width:{STACK_BREAKPOINT}px) {{
         .container {{ width:100% !important; max-width:100% !important; }}
-        .stack {{ display:block !important; width:100% !important; padding-left:20px !important; padding-right:20px !important; }}
-        .stack-inner {{ padding-left:0 !important; padding-right:0 !important; }}
         h1 {{ font-size:21px !important; line-height:30px !important; }}
       }}
       @media (prefers-color-scheme: dark) {{
@@ -174,7 +172,7 @@ def style_block() -> str:
         td.navy {{ background:{D["navy"]} !important; }}
         .bg-light {{ background:{D["bg"]} !important; }}
         h1, .ink {{ color:{D["ink"]} !important; }}
-        .muted {{ color:{D["muted"]} !important; }}
+        .muted {{ color:{D["muted"]} !important; opacity:1 !important; }}
         .accent-text {{ color:{D["accent"]} !important; }}
         .line {{ border-color:{D["line"]} !important; border-top-color:{D["line"]} !important; }}
         .info-card {{ background:{D["card"]} !important; }}

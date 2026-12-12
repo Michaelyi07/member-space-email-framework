@@ -16,7 +16,7 @@
         },
         "FC-3_size_bytes": {
           "status": "PASS",
-          "size_bytes": 8498,
+          "size_bytes": 8388,
           "limit": 102400
         }
       },

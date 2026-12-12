@@ -32,10 +32,13 @@ try:
 except ImportError:
     websockets = None
 
+import os
+
 ROOT = Path(__file__).resolve().parent.parent
 FILLED = ROOT / "evidence" / "render_copy"
 OUT = ROOT / "evidence"
-EDGE = r"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+EDGE = os.environ.get("EMAIL_EDGE_PATH", r"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+TMP_DIR = os.environ.get("EMAIL_TMP_DIR", tempfile.gettempdir())
 
 VIEWPORTS = {
     "desktop": (1280, 800),
@@ -52,7 +55,7 @@ def png_size(data: bytes) -> tuple[int, int]:
 
 def start_edge(page_url: str) -> tuple[subprocess.Popen, str, Path]:
     """启动 headless Edge 并返回 (进程, 页面 ws url, 临时 profile)。"""
-    tmp = Path(tempfile.mkdtemp(prefix="mailrender_", dir="D:/tmp"))
+    tmp = Path(tempfile.mkdtemp(prefix="mailrender_", dir=TMP_DIR))
     port = 9227
     proc = subprocess.Popen(
         [EDGE, "--headless", "--disable-gpu", "--no-first-run",

@@ -165,6 +165,21 @@ def fill(text: str, vars_map: dict[str, str]) -> str:
     return PLACEHOLDER_RE.sub(_sub, text)
 
 
+def make_eml(html: str, txt: str) -> str:
+    """multipart/alternative 实物（text/plain 在前，RFC 2046）；标准库 email 包生成。"""
+    from email.mime.multipart import MIMEMultipart
+    from email.mime.text import MIMEText
+    root = MIMEMultipart("alternative")
+    root["Subject"] = LABEL + " · 邮件通知"
+    root["From"] = LABEL + " <noreply@mail.example-cn.cn>"
+    root["To"] = "{{member_name}} <member@mail.example-cn.cn>"
+    root["X-Unsubscribe-Link"] = "{{unsubscribe_url}}"
+    # RFC 2046：alternative 各部分按呈现能力递增排列——text/plain 必须在前
+    root.attach(MIMEText(txt, "plain", "utf-8"))
+    root.attach(MIMEText(html, "html", "utf-8"))
+    return root.as_string()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--filled", default=None, help="额外写出填充虚构值的渲染副本到指定目录")
@@ -181,6 +196,7 @@ def main() -> None:
     (SAMPLES / "sample.html").write_text(html, encoding="utf-8")
     (SAMPLES / "sample.txt").write_text(txt, encoding="utf-8")
     (SAMPLES / "variables.md").write_text(md, encoding="utf-8")
+    (SAMPLES / "sample.eml").write_text(make_eml(html, txt), encoding="utf-8")
     footer_hash = hashlib.sha256(footer().encode("utf-8")).hexdigest()
     manifest = {
         "deliverable": "HTML email base framework (responsive components, dark mode, plain-text twin)",
@@ -190,6 +206,7 @@ def main() -> None:
         "width_desktop_px": WIDTH_DESKTOP, "stack_breakpoint_px": STACK_BREAKPOINT,
         "cta_min_height_px": CTA_MIN_HEIGHT, "max_bytes": MAX_BYTES,
         "files": {"sample_html": "samples/sample.html", "sample_txt": "samples/sample.txt",
+                  "sample_eml": "samples/sample.eml",
                   "variables": "samples/variables.md", "components": "framework/components.py",
                   "build": "framework/build.py", "check_resources": "tools/check_resources.py",
                   "render_matrix": "tools/render_matrix.py"},

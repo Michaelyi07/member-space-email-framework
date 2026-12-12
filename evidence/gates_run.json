@@ -77,7 +77,7 @@
             },
             "FC-3_size_bytes": {
               "status": "PASS",
-              "size_bytes": 8498,
+              "size_bytes": 8388,
               "limit": 102400
             }
           },
@@ -97,7 +97,7 @@
     {
       "gate": "G5_ac5_footer",
       "status": "PASS",
-      "footer_sha256": "4474837fe10b",
+      "footer_sha256": "be722b92c94d",
       "errors": []
     },
     {
@@ -121,7 +121,7 @@
     {
       "gate": "G7_head_compat_size",
       "status": "PASS",
-      "size_bytes": 8437,
+      "size_bytes": 8329,
       "errors": []
     }
   ],
