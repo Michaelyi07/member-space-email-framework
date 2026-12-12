@@ -22,22 +22,31 @@ ALL_PASS
 JSON 日志：evidence/resources_check.json。FC 规则 fail closed：白名单外域名、http 明文、
 1x1/命名含 track·pixel·open·beacon 的图、未填充变量均判 FAIL（负向测试见下）。
 
-## 3. 渲染断言与截图矩阵（AC1/AC2，`python tools/render_matrix.py`）
+## 3. 渲染断言与截图矩阵（AC1/AC2）
+
+### 3a. 320/600 渲染断言（`python tools/render_matrix.py`）
 
 ```
 render 320/600: {'320': {'scrollWidth': 320, 'viewport': 320, 'pass': True},
                  '600': {'scrollWidth': 600, 'viewport': 600, 'pass': True}}
-shot: desktop-light.png (2560, 1600)   shot: desktop-dark.png (2560, 1600)
-shot: webmail-light.png (2732, 1536)   shot: webmail-dark.png (2732, 1536)
-shot: mobile-light.png (780, 1688)     shot: mobile-dark.png (780, 1688)
 ALL_PASS
 ```
-- scrollWidth ≤ 视口宽 = 320/600 两档均无横向溢出（单列堆叠生效）；
-- 深色 = CDP 真实模拟 prefers-color-scheme（非截图后处理）；
-- 三档客户端视口：桌面 1280×800 / 网页邮箱 1366×768 / 移动 390×844；
-  Outlook(Word 引擎)/iOS Mail(WebKit) 专有引擎在构建环境不可安装，由框架标准兼容层
-  （表格布局/VML roundrect/[if mso]）覆盖，README 如实披露。
-- 渲染环境记录：evidence/screenshots_matrix.json。
+scrollWidth ≤ 视口宽 = 320/600 两档均无横向溢出（单列堆叠生效）；mobile-light/dark.png
+为 Chromium 移动视口渲染（构建环境与云主机均无 CPU 虚拟化，如实披露）。
+
+### 3b. 真实客户端实测（备用方案，`python tools/make_render_eml.py && python tools/real_clients_matrix.py`）
+
+```
+shot: webmail-light.png      (webmail: 自托管 Mailpit v1.35 web UI，浏览器真实渲染)
+shot: webmail-dark.png       (CDP prefers-color-scheme 真实媒体模拟)
+shot: desktop-light.png (876, 728)   (desktop: Mozilla Thunderbird 162.0 消息窗口实截)
+shot: desktop-dark.png  (876, 728)   (TB 深色主题 + mail.dark-reader.enabled 邮件深色适配)
+```
+- 桌面：Thunderbird 162.0（E:\Apps\Thunderbird）以专用 profile 打开 render.eml
+  （multipart/alternative，text/plain 在前），浅色/深色两档窗口实截；深色档用 TB
+  内置 DarkReader 机制（DarkReader.mjs adaptMessageForDarkMode）适配邮件为深色可读。
+- 网页邮箱：Mailpit SMTP 收信后经浏览器查看 HTML 视图；深色档为 CDP 真实媒体模拟。
+- 原始渲染环境记录：evidence/screenshots_matrix.json（每张含 client/engine/viewport/mode）。
 
 ## 4. 机械闸 G1–G7（`python tools/verify_gates.py`）
 

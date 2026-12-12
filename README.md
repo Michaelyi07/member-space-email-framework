@@ -58,15 +58,33 @@ python tools/verify_gates.py
 python -m pytest tests/ -v
 ```
 
-## 客户端截图矩阵说明（如实披露）
+## 客户端截图矩阵（AC2，真实客户端实测 + 如实披露）
 
-6 张截图 = 三档客户端视口（桌面 1280×800 / 网页邮箱 1366×768 / 移动 390×844）×
-浅色/深色，由 Chromium headless（Edge 159）经 CDP `Emulation.setEmulatedMedia`
-真实模拟 prefers-color-scheme 渲染（非截图后处理）。构建环境无法安装
-Outlook(Word 引擎) 与 iOS Mail(WebKit) 专有客户端；引擎差异由框架的标准兼容层覆盖
-（表格布局、role=presentation、表格按钮、[if mso] VML roundrect、PixelsPerInch=96、
--webkit 前缀、forced-colors 回退），每个截图文件名含档位与色系标注，渲染环境记录见
-evidence/screenshots_matrix.json。
+6 张截图 = 三档客户端 × 浅色/深色，证据明细见 evidence/screenshots_matrix.json：
+
+| 档位 | 客户端 | 引擎 | 浅/深色方式 |
+|---|---|---|---|
+| desktop | **Mozilla Thunderbird 162.0（真实安装）** | Gecko | 主题切换 + TB 内置邮件深色适配（mail.dark-reader.enabled，DarkReader 机制） |
+| webmail | **Mailpit v1.35 自托管网页邮箱（真实 web UI）** | Chromium（Edge 159 CDP） | CDP 真实模拟 prefers-color-scheme（非截图后处理） |
+| mobile | Chromium 移动视口 390×844（模拟，如实标注） | Chromium | CDP 真实模拟 prefers-color-scheme |
+
+如实披露：构建环境与云服务器均无 CPU 虚拟化（VT off / 云主机无嵌套 KVM），
+官方 Android 模拟器无法硬件加速运行；移动档为 Chromium 移动视口渲染，
+真机级移动测试需客户部署环境执行。桌面与网页邮箱两档均为真实客户端实测。
+
+复现命令：
+
+```bash
+# 桌面客户端（需本机安装 Thunderbird，路径可经环境变量覆盖）
+python tools/make_render_eml.py                 # 生成填充虚构值的 render.eml（图片为内嵌 data URI）
+python tools/real_clients_matrix.py             # Mailpit 收信 + 浏览器截图 + Thunderbird 窗口实截
+
+# 网页邮箱（自托管 Mailpit：SMTP 1025 / HTTP 8025）
+mailpit.exe --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025 --database mailpit.db
+
+# 320/600 渲染断言 + 移动视口截图
+python -m framework.build --filled evidence/render_copy && python tools/render_matrix.py
+```
 
 ## 变量与对接点
 

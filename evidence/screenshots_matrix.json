@@ -8,51 +8,61 @@
   },
   "shots": [
     {
-      "file": "desktop-light.png",
-      "viewport": [
-        1280,
-        800
-      ],
-      "prefers_color_scheme": "light",
-      "png_size": [
-        2560,
-        1600
-      ]
-    },
-    {
-      "file": "desktop-dark.png",
-      "viewport": [
-        1280,
-        800
-      ],
-      "prefers_color_scheme": "dark",
-      "png_size": [
-        2560,
-        1600
-      ]
-    },
-    {
       "file": "webmail-light.png",
+      "client": "webmail (self-hosted Mailpit v1.35 web UI)",
       "viewport": [
         1366,
         768
       ],
-      "prefers_color_scheme": "light",
+      "mode": "light",
+      "engine": "browser rendering (Chromium 159 via CDP)",
       "png_size": [
-        2732,
-        1536
+        2049,
+        1152
       ]
     },
     {
       "file": "webmail-dark.png",
+      "client": "webmail (self-hosted Mailpit v1.35 web UI)",
       "viewport": [
         1366,
         768
       ],
-      "prefers_color_scheme": "dark",
+      "mode": "dark",
+      "engine": "browser rendering (Chromium 159 via CDP)",
       "png_size": [
-        2732,
-        1536
+        2049,
+        1152
+      ]
+    },
+    {
+      "file": "desktop-light.png",
+      "client": "Mozilla Thunderbird 162.0 (desktop)",
+      "viewport": [
+        876,
+        728
+      ],
+      "mode": "light",
+      "engine": "Gecko (real client window capture)",
+      "theme_pref": "thunderbird-compactlight@mozilla.org",
+      "png_size": [
+        876,
+        728
+      ]
+    },
+    {
+      "file": "desktop-dark.png",
+      "client": "Mozilla Thunderbird 162.0 (desktop)",
+      "viewport": [
+        876,
+        728
+      ],
+      "mode": "dark",
+      "engine": "Gecko (real client window capture)",
+      "theme_pref": "thunderbird-compact-dark@mozilla.org",
+      "png_size": [
+        876,
+        728
       ]
     },
     {
@@ -65,7 +75,8 @@
       "png_size": [
         780,
         1688
-      ]
+      ],
+      "client": "mobile viewport emulation (Chromium; no VT on build machine — disclosed)"
     },
     {
       "file": "mobile-dark.png",
@@ -77,7 +88,8 @@
       "png_size": [
         780,
         1688
-      ]
+      ],
+      "client": "mobile viewport emulation (Chromium; no VT on build machine — disclosed)"
     }
   ],
   "covers": {
@@ -90,5 +102,20 @@
       "light",
       "dark"
     ]
+  },
+  "clients": [
+    "desktop",
+    "webmail",
+    "mobile"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "real_client_note": "desktop 与 webmail 为真实客户端实测；mobile 档受硬件约束（本机 VT off、云服务器无嵌套 KVM）为 Chromium 移动视口渲染，如实披露",
+  "client_labels": {
+    "desktop": "Mozilla Thunderbird 162.0 (real client)",
+    "webmail": "self-hosted Mailpit v1.35 web UI (real webmail)",
+    "mobile": "Chromium mobile viewport emulation (disclosed)"
   }
 }

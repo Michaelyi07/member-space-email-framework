@@ -24,12 +24,12 @@
       "status": "PASS",
       "shots": {
         "desktop-dark.png": [
-          2560,
-          1600
+          876,
+          728
         ],
         "desktop-light.png": [
-          2560,
-          1600
+          876,
+          728
         ],
         "mobile-dark.png": [
           780,
@@ -40,12 +40,12 @@
           1688
         ],
         "webmail-dark.png": [
-          2732,
-          1536
+          2049,
+          1152
         ],
         "webmail-light.png": [
-          2732,
-          1536
+          2049,
+          1152
         ]
       },
       "clients": [
