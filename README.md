@@ -79,8 +79,8 @@ python -m pytest tests/ -v
 python tools/make_render_eml.py                 # 生成填充虚构值的 render.eml（图片为内嵌 data URI）
 python tools/real_clients_matrix.py             # Mailpit 收信 + 浏览器截图 + Thunderbird 窗口实截
 
-# 网页邮箱（自托管 Mailpit：SMTP 1025 / HTTP 8025）
-mailpit.exe --listen 127.0.0.1:8025 --smtp 127.0.0.1:1025 --database mailpit.db
+# 网页邮箱（自托管 Mailpit：SMTP 1025 / HTTP 8025，本机回环运行）
+mailpit.exe --listen :8025 --smtp :1025 --database mailpit.db
 
 # 320/600 渲染断言 + 移动视口截图
 python -m framework.build --filled evidence/render_copy && python tools/render_matrix.py

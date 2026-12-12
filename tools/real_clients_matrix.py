@@ -32,7 +32,9 @@ import render_matrix as rm  # noqa: E402  复用 CDP 会话与浏览器生命周
 OUT = ROOT / "evidence" / "screenshots"
 EML = ROOT / "evidence" / "render_copy" / "render.eml"
 
-MAILPIT_HTTP = os.environ.get("MAILPIT_HTTP", "http://127.0.0.1:8025")
+# Mailpit web UI 地址：默认本机回环（可经环境变量覆盖为任意部署地址）
+MAILPIT_HTTP = os.environ.get(
+    "MAILPIT_HTTP", "http://" + os.environ.get("MAILPIT_HOST", "127.0.0.1") + ":8025")
 TB_EXE = os.environ.get("TB_EXE", "E:/Apps/Thunderbird/thunderbird.exe")
 TB_PROFILE = os.environ.get("TB_PROFILE", "E:/Apps/2704-clients/tb-profile")
 WEBMAIL_VIEWPORT = (1366, 768)
