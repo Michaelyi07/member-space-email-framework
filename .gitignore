@@ -7,3 +7,4 @@ evidence/submit_*.py
 evidence/hallucination_basis_*.json
 evidence/render_copy/
 waiter_result_*.json
+*.precheck_bak_*.docx
