@@ -1,0 +1,20 @@
+会员空间平台
+
+{{event_title}}
+
+{{member_name}}，您好：
+
+{{summary}}
+
+活动时间：{{event_time}}
+活动地点：{{event_location}}
+
+[立即报名] {{cta_url}}
+[查看详情] {{secondary_url}}
+
+图片说明：{{image_alt}}（ {{image_prefix}}/event-hero.png ）
+
+———————————————————————
+您收到此邮件是因为您是会员空间平台的会员
+退订：{{unsubscribe_url}}
+隐私政策：{{privacy_policy_url}}

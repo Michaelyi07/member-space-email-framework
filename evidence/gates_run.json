@@ -1,0 +1,129 @@
+{
+  "root": "2704_email_framework",
+  "gates": [
+    {
+      "gate": "G1_ac1_render_320_600",
+      "status": "PASS",
+      "engine": "Chromium (Edge headless, CDP)",
+      "results": {
+        "320": {
+          "scrollWidth": 320,
+          "viewport": 320,
+          "pass": true
+        },
+        "600": {
+          "scrollWidth": 600,
+          "viewport": 600,
+          "pass": true
+        }
+      },
+      "errors": []
+    },
+    {
+      "gate": "G2_ac2_screenshot_matrix",
+      "status": "PASS",
+      "shots": {
+        "desktop-dark.png": [
+          2560,
+          1600
+        ],
+        "desktop-light.png": [
+          2560,
+          1600
+        ],
+        "mobile-dark.png": [
+          780,
+          1688
+        ],
+        "mobile-light.png": [
+          780,
+          1688
+        ],
+        "webmail-dark.png": [
+          2732,
+          1536
+        ],
+        "webmail-light.png": [
+          2732,
+          1536
+        ]
+      },
+      "clients": [
+        "desktop",
+        "webmail",
+        "mobile"
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "viewport_annotation": "每个截图文件名含档位与色系，尺寸见 screenshots_matrix.json",
+      "errors": []
+    },
+    {
+      "gate": "G3_ac3_resource_checks",
+      "status": "PASS",
+      "files": [
+        {
+          "file": "samples\\sample.html",
+          "rules": {
+            "FC-1_tracking_pixels": {
+              "status": "PASS",
+              "count": 0
+            },
+            "FC-2_overseas_urls": {
+              "status": "PASS",
+              "count": 0
+            },
+            "FC-3_size_bytes": {
+              "status": "PASS",
+              "size_bytes": 8498,
+              "limit": 102400
+            }
+          },
+          "all_pass": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "gate": "G4_ac4_plaintext_manifest",
+      "status": "PASS",
+      "placeholder_count": 11,
+      "plaintext_exists": true,
+      "variables_md_exists": true,
+      "errors": []
+    },
+    {
+      "gate": "G5_ac5_footer",
+      "status": "PASS",
+      "footer_sha256": "4474837fe10b",
+      "errors": []
+    },
+    {
+      "gate": "G6_components_coverage",
+      "status": "PASS",
+      "components_checked": [
+        "divider",
+        "footer",
+        "header_logo_swap",
+        "header_text_fallback",
+        "image_slot_alt",
+        "info_card",
+        "paragraph",
+        "primary_button",
+        "primary_button_vml",
+        "secondary_button",
+        "title"
+      ],
+      "errors": []
+    },
+    {
+      "gate": "G7_head_compat_size",
+      "status": "PASS",
+      "size_bytes": 8437,
+      "errors": []
+    }
+  ],
+  "all_pass": true
+}

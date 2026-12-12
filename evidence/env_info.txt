@@ -1,0 +1,5 @@
+python 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+platform Windows-10-10.0.19045-SP0
+pytest 9.2.0
+websockets 16.0
+edge 159.0.4402.55 (msedge.exe headless, CDP renderer)

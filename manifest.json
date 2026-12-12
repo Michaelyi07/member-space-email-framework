@@ -1,0 +1,50 @@
+{
+  "deliverable": "HTML email base framework (responsive components, dark mode, plain-text twin)",
+  "brand_placeholder": "会员空间平台",
+  "all_copy_fictional": true,
+  "palette": {
+    "primary": "#1F2A44",
+    "accent": "#E4572E",
+    "cream": "#E8DCC8"
+  },
+  "width_desktop_px": 600,
+  "stack_breakpoint_px": 620,
+  "cta_min_height_px": 44,
+  "max_bytes": 102400,
+  "files": {
+    "sample_html": "samples/sample.html",
+    "sample_txt": "samples/sample.txt",
+    "variables": "samples/variables.md",
+    "components": "framework/components.py",
+    "build": "framework/build.py",
+    "check_resources": "tools/check_resources.py",
+    "render_matrix": "tools/render_matrix.py"
+  },
+  "components": [
+    "header_image(logo swap dark)",
+    "header_text(fallback)",
+    "title",
+    "paragraph",
+    "info_card",
+    "primary_button(vml fallback)",
+    "secondary_button",
+    "image_slot(alt required)",
+    "divider",
+    "footer"
+  ],
+  "footer_sha256": "4474837fe10bb1700e78709cb54ff918e1c1dc72164c84526d8c58ff46039c23",
+  "size_bytes": 8437,
+  "variables": [
+    "cta_url",
+    "event_location",
+    "event_time",
+    "event_title",
+    "image_alt",
+    "image_prefix",
+    "member_name",
+    "privacy_policy_url",
+    "secondary_url",
+    "summary",
+    "unsubscribe_url"
+  ]
+}

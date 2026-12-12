@@ -1,0 +1,94 @@
+{
+  "engine": "Chromium headless (Edge) via CDP",
+  "dark_mode_method": "Emulation.setEmulatedMedia prefers-color-scheme (real media-feature emulation)",
+  "viewport_annotation": "每个截图文件名含档位与色系，尺寸见 screenshots_matrix.json",
+  "browser": {
+    "product": "Edg/159.0.4402.55",
+    "user_agent_prefix": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159."
+  },
+  "shots": [
+    {
+      "file": "desktop-light.png",
+      "viewport": [
+        1280,
+        800
+      ],
+      "prefers_color_scheme": "light",
+      "png_size": [
+        2560,
+        1600
+      ]
+    },
+    {
+      "file": "desktop-dark.png",
+      "viewport": [
+        1280,
+        800
+      ],
+      "prefers_color_scheme": "dark",
+      "png_size": [
+        2560,
+        1600
+      ]
+    },
+    {
+      "file": "webmail-light.png",
+      "viewport": [
+        1366,
+        768
+      ],
+      "prefers_color_scheme": "light",
+      "png_size": [
+        2732,
+        1536
+      ]
+    },
+    {
+      "file": "webmail-dark.png",
+      "viewport": [
+        1366,
+        768
+      ],
+      "prefers_color_scheme": "dark",
+      "png_size": [
+        2732,
+        1536
+      ]
+    },
+    {
+      "file": "mobile-light.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "prefers_color_scheme": "light",
+      "png_size": [
+        780,
+        1688
+      ]
+    },
+    {
+      "file": "mobile-dark.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "prefers_color_scheme": "dark",
+      "png_size": [
+        780,
+        1688
+      ]
+    }
+  ],
+  "covers": {
+    "clients": [
+      "desktop",
+      "webmail",
+      "mobile"
+    ],
+    "modes": [
+      "light",
+      "dark"
+    ]
+  }
+}

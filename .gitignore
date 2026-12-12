@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+solution_text.txt
+precheck_bak/
+evidence/precheck_result_*.json
+evidence/submit_*.py
+evidence/hallucination_basis_*.json
+evidence/render_copy/
+waiter_result_*.json

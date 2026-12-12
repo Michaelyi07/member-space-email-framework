@@ -1,0 +1,16 @@
+{
+  "engine": "Chromium (Edge headless, CDP)",
+  "results": {
+    "320": {
+      "scrollWidth": 320,
+      "viewport": 320,
+      "pass": true
+    },
+    "600": {
+      "scrollWidth": 600,
+      "viewport": 600,
+      "pass": true
+    }
+  },
+  "all_pass": true
+}

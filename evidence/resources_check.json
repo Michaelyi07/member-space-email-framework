@@ -1,0 +1,28 @@
+{
+  "whitelist_hosts": [
+    "mail.example-cn.cn"
+  ],
+  "files": [
+    {
+      "file": "samples\\sample.html",
+      "rules": {
+        "FC-1_tracking_pixels": {
+          "status": "PASS",
+          "count": 0
+        },
+        "FC-2_overseas_urls": {
+          "status": "PASS",
+          "count": 0
+        },
+        "FC-3_size_bytes": {
+          "status": "PASS",
+          "size_bytes": 8498,
+          "limit": 102400
+        }
+      },
+      "details": [],
+      "all_pass": true
+    }
+  ],
+  "all_pass": true
+}
