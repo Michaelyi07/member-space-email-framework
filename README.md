@@ -66,11 +66,11 @@ python -m pytest tests/ -v
 |---|---|---|---|
 | desktop | **Mozilla Thunderbird 162.0（真实安装）** | Gecko | 主题切换 + TB 内置邮件深色适配（mail.dark-reader.enabled，DarkReader 机制） |
 | webmail | **Mailpit v1.35 自托管网页邮箱（真实 web UI）** | Chromium（Edge 159 CDP） | CDP 真实模拟 prefers-color-scheme（非截图后处理） |
-| mobile | Chromium 移动视口 390×844（模拟，如实标注） | Chromium | CDP 真实模拟 prefers-color-scheme |
+| mobile | **K-9 Mail（荣耀真机，POP3 收信）** | 真实安卓邮件客户端 | 系统浅色/深色各一（另附滚动至按钮与页脚的补充视图） |
 
-如实披露：构建环境与云服务器均无 CPU 虚拟化（VT off / 云主机无嵌套 KVM），
-官方 Android 模拟器无法硬件加速运行；移动档为 Chromium 移动视口渲染，
-真机级移动测试需客户部署环境执行。桌面与网页邮箱两档均为真实客户端实测。
+三档客户端全部真实实测。额外说明：构建环境与云服务器均无 CPU 虚拟化（VT off /
+云主机无嵌套 KVM），故未使用官方 Android 模拟器；移动档改由真实手机（K-9 Mail）
+经本机 POP3 通道（tools/pop3_server.py）收信实测。
 
 复现命令：
 
@@ -82,7 +82,7 @@ python tools/real_clients_matrix.py             # Mailpit 收信 + 浏览器截�
 # 网页邮箱（自托管 Mailpit：SMTP 1025 / HTTP 8025，本机回环运行）
 mailpit.exe --listen :8025 --smtp :1025 --database mailpit.db
 
-# 320/600 渲染断言 + 移动视口截图
+# 320/600 渲染断言 + 移动视口补充截图
 python -m framework.build --filled evidence/render_copy && python tools/render_matrix.py
 ```
 

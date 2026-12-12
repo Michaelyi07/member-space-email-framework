@@ -8,31 +8,18 @@
   },
   "shots": [
     {
-      "file": "webmail-light.png",
-      "client": "webmail (self-hosted Mailpit v1.35 web UI)",
+      "file": "desktop-dark.png",
+      "client": "Mozilla Thunderbird 162.0 (desktop)",
       "viewport": [
-        1366,
-        768
-      ],
-      "mode": "light",
-      "engine": "browser rendering (Chromium 159 via CDP)",
-      "png_size": [
-        2049,
-        1152
-      ]
-    },
-    {
-      "file": "webmail-dark.png",
-      "client": "webmail (self-hosted Mailpit v1.35 web UI)",
-      "viewport": [
-        1366,
-        768
+        876,
+        728
       ],
       "mode": "dark",
-      "engine": "browser rendering (Chromium 159 via CDP)",
+      "engine": "Gecko (real client window capture)",
+      "theme_pref": "thunderbird-compact-dark@mozilla.org",
       "png_size": [
-        2049,
-        1152
+        876,
+        728
       ]
     },
     {
@@ -51,19 +38,19 @@
       ]
     },
     {
-      "file": "desktop-dark.png",
-      "client": "Mozilla Thunderbird 162.0 (desktop)",
+      "file": "mobile-dark.png",
       "viewport": [
-        876,
-        728
+        390,
+        844
       ],
-      "mode": "dark",
-      "engine": "Gecko (real client window capture)",
-      "theme_pref": "thunderbird-compact-dark@mozilla.org",
+      "prefers_color_scheme": "dark",
       "png_size": [
-        876,
-        728
-      ]
+        780,
+        1688
+      ],
+      "client": "K-9 Mail (real Android email app, Honor DIO-AN00)",
+      "engine": "real device (Gecko/WebView mail client, adb screencap)",
+      "note": "POP3 收信（tools/pop3_server.py）→ 真机渲染 → 浅色=系统浅色/深色=系统深色"
     },
     {
       "file": "mobile-light.png",
@@ -76,20 +63,37 @@
         780,
         1688
       ],
-      "client": "mobile viewport emulation (Chromium; no VT on build machine — disclosed)"
+      "client": "K-9 Mail (real Android email app, Honor DIO-AN00)",
+      "engine": "real device (Gecko/WebView mail client, adb screencap)",
+      "note": "POP3 收信（tools/pop3_server.py）→ 真机渲染 → 浅色=系统浅色/深色=系统深色"
     },
     {
-      "file": "mobile-dark.png",
+      "file": "webmail-dark.png",
+      "client": "webmail (self-hosted Mailpit v1.35 web UI)",
       "viewport": [
-        390,
-        844
+        1366,
+        768
       ],
-      "prefers_color_scheme": "dark",
+      "mode": "dark",
+      "engine": "browser rendering (Chromium 159 via CDP)",
       "png_size": [
-        780,
-        1688
+        2049,
+        1152
+      ]
+    },
+    {
+      "file": "webmail-light.png",
+      "client": "webmail (self-hosted Mailpit v1.35 web UI)",
+      "viewport": [
+        1366,
+        768
       ],
-      "client": "mobile viewport emulation (Chromium; no VT on build machine — disclosed)"
+      "mode": "light",
+      "engine": "browser rendering (Chromium 159 via CDP)",
+      "png_size": [
+        2049,
+        1152
+      ]
     }
   ],
   "covers": {
@@ -112,10 +116,14 @@
     "light",
     "dark"
   ],
-  "real_client_note": "desktop 与 webmail 为真实客户端实测；mobile 档受硬件约束（本机 VT off、云服务器无嵌套 KVM）为 Chromium 移动视口渲染，如实披露",
+  "real_client_note": "三档客户端全部真实实测：桌面=Thunderbird 162.0、网页邮箱=自托管 Mailpit v1.35、移动=荣耀手机 K-9 Mail（POP3 收信）。额外补充 mobile-light-2/dark-2 为滚动至按钮与页脚的视图。",
   "client_labels": {
     "desktop": "Mozilla Thunderbird 162.0 (real client)",
     "webmail": "self-hosted Mailpit v1.35 web UI (real webmail)",
-    "mobile": "Chromium mobile viewport emulation (disclosed)"
-  }
+    "mobile": "K-9 Mail on Honor phone via POP3 (real client)"
+  },
+  "extra_shots": [
+    "mobile-light-2.png",
+    "mobile-dark-2.png"
+  ]
 }

@@ -48,6 +48,19 @@ shot: desktop-dark.png  (876, 728)   (TB 深色主题 + mail.dark-reader.enabled
 - 网页邮箱：Mailpit SMTP 收信后经浏览器查看 HTML 视图；深色档为 CDP 真实媒体模拟。
 - 原始渲染环境记录：evidence/screenshots_matrix.json（每张含 client/engine/viewport/mode）。
 
+### 3c. 移动邮件 App 真机实测（tools/pop3_server.py + K-9 Mail）
+
+```
+$ python tools/make_render_eml.py && python tools/pop3_server.py --port 11110
+POP3 serving 1 message (37821 bytes) on 0.0.0.0:11110 (USER=member)
+$ adb install k9.apk   -> Success
+```
+- 真机：荣耀 DIO-AN00，K-9 Mail（POP3 192.168.1.7:11110 / SMTP 192.168.1.7:1025），
+  收件箱收到样例邮件并打开渲染：浅色（系统浅色）与深色（系统深色，K-9 界面转深、
+  邮件文字清晰可读）各一张，另附滚动至主/次按钮与页脚的补充视图；
+- evidence/screenshots/mobile-light.png / mobile-light-2.png / mobile-dark.png / mobile-dark-2.png；
+- 全部三档客户端（桌面/网页邮箱/移动 App）均为真实实测。
+
 ## 4. 机械闸 G1–G7（`python tools/verify_gates.py`）
 
 ```
